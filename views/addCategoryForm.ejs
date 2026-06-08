@@ -8,6 +8,10 @@
   </head>
   <body>
     <h1>Add Category</h1>
-    <div>Form to add a new Category</div>
+    <form action="/categories/add" method="post">
+      <label for="item">Category name:</label>
+      <input type="text" name="category" id="category" />
+      <button type="submit">Add category</button>
+    </form>
   </body>
 </html>

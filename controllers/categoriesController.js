@@ -1,13 +1,18 @@
-exports.getAllCategories = (req, res) => {
-  res.render("categories");
+const { getAllCategoriesDB, insertCategory } = require("../db/queries");
+
+exports.getAllCategories = async (req, res) => {
+  const categories = await getAllCategoriesDB();
+  res.render("categories", { categories: categories });
 };
 
 exports.getAddCategory = (req, res) => {
   res.render("addCategoryForm");
 };
 
-exports.postCategory = (req, res) => {
-  res.send("Category Posted");
+exports.postCategory = async (req, res) => {
+  const { category } = req.body;
+  await insertCategory({ category });
+  res.redirect("/categories");
 };
 
 exports.categoryUpdateGet = (req, res) => {

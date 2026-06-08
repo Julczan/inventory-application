@@ -12,9 +12,7 @@
     <h1>Items(count)</h1>
     <% if(items.length !== 0) { %>
     <% items.forEach(item => { %>
-    <ul>
-      <li><%= item.item %><%= item.price %></li>
-    </ul>
+    <%- include("partials/item", {item: item}) %>
     <% });   %>
     <% }else { %>
     No items found.

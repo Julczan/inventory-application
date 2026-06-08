@@ -10,5 +10,12 @@
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
     <h1>List of all categories</h1>
+    <% if(categories.length !== 0) { %>
+    <% categories.forEach(category => { %>
+    <%- include("partials/category", {category: category}) %>
+    <% });   %>
+    <% }else { %>
+    No categories found.
+    <% } %>
   </body>
 </html>
