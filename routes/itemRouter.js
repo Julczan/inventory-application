@@ -1,12 +1,17 @@
 //Get Item info
 const { Router } = require("express");
+const {
+  getAllItems,
+  getItemInfo,
+  addItem,
+} = require("../controllers/itemsController");
 
 const itemRouter = Router();
 
-itemRouter.get("/", (req, res) => res.send("Get a list of all items"));
+itemRouter.get("/", getAllItems);
 
-itemRouter.get("/add", (req, res) => res.send("Add Items form"));
+itemRouter.get("/add", addItem);
 
-itemRouter.get("/:itemId", (req, res) => res.send("Get the item info"));
+itemRouter.get("/:itemId", getItemInfo);
 
 module.exports = itemRouter;

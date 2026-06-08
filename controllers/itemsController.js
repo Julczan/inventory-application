@@ -1,9 +1,15 @@
-exports.getAllItems = () => {};
+exports.getAllItems = (req, res) => {
+  res.render("itemsList");
+};
 
-exports.getItemsWithCategory = () => {};
+exports.getCategoryItems = (req, res) => {
+  res.render("categoryItems");
+};
 
-exports.addItem = () => {};
+exports.addItem = (req, res) => {
+  res.render("addItemForm");
+};
 
-exports.getUserItems = () => {};
-
-exports.getItemInfo = () => {};
+exports.getItemInfo = (req, res) => {
+  res.render("itemInfo");
+};

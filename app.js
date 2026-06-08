@@ -5,11 +5,12 @@ const indexRouter = require("./routes/indexRouter");
 const itemRouter = require("./routes/itemRouter");
 const categoriesRouter = require("./routes/categoriesRouter");
 const searchRouter = require("./routes/search");
-const userRouter = require("./routes/user");
+const profileRouter = require("./routes/profile");
+const assetsPath = path.join(__dirname, "public");
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
-const assetsPath = path.join(__dirname, "public");
+
 app.use(express.static(assetsPath));
 app.use(express.urlencoded({ extended: true }));
 
@@ -17,7 +18,7 @@ app.use("/", indexRouter);
 app.use("/items", itemRouter);
 app.use("/categories", categoriesRouter);
 app.use("/search", searchRouter);
-app.use("/user", userRouter);
+app.use("/profile", profileRouter);
 
 const PORT = 3000;
 app.listen(PORT, (error) => {

@@ -1,1 +1,3 @@
-exports.getItemsSearch = () => {};
+exports.getItemsSearch = (req, res) => {
+  res.render("search");
+};
