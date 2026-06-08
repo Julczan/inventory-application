@@ -17,3 +17,11 @@ exports.getItemInfo = (req, res) => {
 exports.postItem = (req, res) => {
   res.send("Item posted.");
 };
+
+exports.itemUpdateGet = (req, res) => {
+  res.render("updateItem");
+};
+
+exports.itemUpdatePost = (req, res) => {
+  res.send("Item updated");
+};

@@ -5,6 +5,8 @@ const {
   getItemInfo,
   addItemGet,
   postItem,
+  itemUpdateGet,
+  itemUpdatePost,
 } = require("../controllers/itemsController");
 
 const itemRouter = Router();
@@ -16,5 +18,9 @@ itemRouter.get("/add", addItemGet);
 itemRouter.post("/add", postItem);
 
 itemRouter.get("/:itemId", getItemInfo);
+
+itemRouter.get("/:itemId/update", itemUpdateGet);
+
+itemRouter.post("/:itemId/update", itemUpdatePost);
 
 module.exports = itemRouter;
