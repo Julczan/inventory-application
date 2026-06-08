@@ -8,6 +8,12 @@
   </head>
   <body>
     <h1>Add item</h1>
-    <div>Form to add a new item</div>
+    <form action="/items/add" method="post">
+      <label for="item">Item name:</label>
+      <input type="text" name="item" id="item" />
+      <label for="price">Item price:</label>
+      <input type="number" name="price" />
+      <button type="submit">Add item</button>
+    </form>
   </body>
 </html>

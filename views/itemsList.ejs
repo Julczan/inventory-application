@@ -7,9 +7,17 @@
     <title>List of all items</title>
   </head>
   <body>
-    <%- include("searchBar/searchBar") %>
-    <%- include("sidebar/sidebar") %>
+    <%- include("partials/searchBar") %>
+    <%- include("partials/sidebar") %>
     <h1>Items(count)</h1>
-    <div>All items will be listed here</div>
+    <% if(items.length !== 0) { %>
+    <% items.forEach(item => { %>
+    <ul>
+      <li><%= item.item %><%= item.price %></li>
+    </ul>
+    <% });   %>
+    <% }else { %>
+    No items found.
+    <% } %>
   </body>
 </html>
