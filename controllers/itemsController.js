@@ -1,12 +1,18 @@
-const { getAllItemsDB, insertItem } = require("../db/queries");
+const {
+  getAllItemsDB,
+  insertItem,
+  getAllCategoriesDB,
+} = require("../db/queries");
 
 exports.getAllItems = async (req, res) => {
   const items = await getAllItemsDB();
   res.render("itemsList", { items: items });
 };
 
-exports.getCategoryItems = (req, res) => {
-  res.render("categoryItems");
+exports.getCategoryItems = async (req, res) => {
+  const categories = await getAllCategoriesDB();
+
+  res.render("categoryItems", { categories: categories });
 };
 
 exports.addItemGet = (req, res) => {

@@ -8,6 +8,9 @@
   </head>
   <body>
     <h1>Update Category</h1>
-    <div>Form to update the Category</div>
+    <form action="/categories/<%= category.id %>/update" method="post">
+      <input type="text" name="category" value="<%= category.category %>" />
+      <button type="submit">Update category</button>
+    </form>
   </body>
 </html>

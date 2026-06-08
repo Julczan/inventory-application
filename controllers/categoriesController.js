@@ -1,4 +1,8 @@
-const { getAllCategoriesDB, insertCategory } = require("../db/queries");
+const {
+  getAllCategoriesDB,
+  insertCategory,
+  getCategory,
+} = require("../db/queries");
 
 exports.getAllCategories = async (req, res) => {
   const categories = await getAllCategoriesDB();
@@ -15,10 +19,12 @@ exports.postCategory = async (req, res) => {
   res.redirect("/categories");
 };
 
-exports.categoryUpdateGet = (req, res) => {
-  res.render("updateCategory");
+exports.categoryUpdateGet = async (req, res) => {
+  const category = await getCategory(req.params.categoryId);
+  res.render("updateCategory", { category: category[0] });
 };
 
-exports.categoryUpdatePost = (req, res) => {
+exports.categoryUpdatePost = async (req, res) => {
+  const { category } = await getCategory(req.params.id);
   res.send("Category updated");
 };

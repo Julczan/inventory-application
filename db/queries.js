@@ -21,9 +21,18 @@ async function insertCategory({ category }) {
   await pool.query("INSERT INTO categories (category) VALUES ($1)", [category]);
 }
 
+async function getCategory(categoryId) {
+  const { rows } = await pool.query(
+    "SELECT * FROM categories WHERE id = ($1)",
+    [categoryId],
+  );
+  return rows;
+}
+
 module.exports = {
   insertItem,
   getAllItemsDB,
   getAllCategoriesDB,
   insertCategory,
+  getCategory,
 };
