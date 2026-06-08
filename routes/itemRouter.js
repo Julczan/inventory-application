@@ -3,14 +3,17 @@ const { Router } = require("express");
 const {
   getAllItems,
   getItemInfo,
-  addItem,
+  addItemGet,
+  postItem,
 } = require("../controllers/itemsController");
 
 const itemRouter = Router();
 
 itemRouter.get("/", getAllItems);
 
-itemRouter.get("/add", addItem);
+itemRouter.get("/add", addItemGet);
+
+itemRouter.post("/add", postItem);
 
 itemRouter.get("/:itemId", getItemInfo);
 

@@ -6,10 +6,14 @@ exports.getCategoryItems = (req, res) => {
   res.render("categoryItems");
 };
 
-exports.addItem = (req, res) => {
+exports.addItemGet = (req, res) => {
   res.render("addItemForm");
 };
 
 exports.getItemInfo = (req, res) => {
   res.render("itemInfo");
+};
+
+exports.postItem = (req, res) => {
+  res.send("Item posted.");
 };
