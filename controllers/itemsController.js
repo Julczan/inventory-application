@@ -33,8 +33,15 @@ exports.postItem = async (req, res) => {
   res.redirect("/items");
 };
 
-exports.itemUpdateGet = (req, res) => {
-  res.render("updateItem");
+exports.itemUpdateGet = async (req, res) => {
+  const categories = await getAllCategoriesDB();
+  const item = await getItem(req.params.itemId);
+
+  if (!item[0]) {
+    throw new CustomNotFoundError("Item not found");
+  }
+
+  res.render("updateItem", { item: item[0] });
 };
 
 exports.itemUpdatePost = (req, res) => {
