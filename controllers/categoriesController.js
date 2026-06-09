@@ -3,6 +3,7 @@ const {
   insertCategory,
   getCategory,
 } = require("../db/queries");
+const CustomNotFoundError = require("../errors/customNotFoundError");
 
 exports.getAllCategories = async (req, res) => {
   const categories = await getAllCategoriesDB();
@@ -21,6 +22,9 @@ exports.postCategory = async (req, res) => {
 
 exports.categoryUpdateGet = async (req, res) => {
   const category = await getCategory(req.params.categoryId);
+  if (!category[0]) {
+    throw new CustomNotFoundError("Category not found");
+  }
   res.render("updateCategory", { category: category[0] });
 };
 
