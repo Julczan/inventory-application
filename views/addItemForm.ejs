@@ -11,9 +11,9 @@
     <%- include("partials/errors.ejs") %>
     <form action="/items/add" method="post">
       <label for="item">Item name:</label>
-      <input type="text" name="item" id="item" />
+      <input type="text" name="item" id="item" required />
       <label for="price">Item price:</label>
-      <input type="number" name="price" />
+      <input type="number" name="price" required />
       <button type="submit">Add item</button>
     </form>
   </body>

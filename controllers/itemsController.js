@@ -11,6 +11,8 @@ const { body, validationResult, matchedData } = require("express-validator");
 
 const validateItem = [
   body("item")
+    .isAlpha("en-US", { ignore: " " })
+    .withMessage("Item name must only contain alphabet letters.")
     .isLength({ min: 1, max: 20 })
     .withMessage(`Item must be between 1 and 20 characters`),
   body("price").isNumeric().withMessage("Price must be a number"),
