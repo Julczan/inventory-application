@@ -3,6 +3,7 @@ const {
   insertItem,
   getAllCategoriesDB,
   getItem,
+  updateItemDB,
 } = require("../db/queries");
 const CustomNotFoundError = require("../errors/customNotFoundError");
 
@@ -44,6 +45,11 @@ exports.itemUpdateGet = async (req, res) => {
   res.render("updateItem", { item: item[0] });
 };
 
-exports.itemUpdatePost = (req, res) => {
-  res.send("Item updated");
+exports.itemUpdatePost = async (req, res) => {
+  const { item } = req.body;
+  const { itemId } = req.params;
+
+  await updateItemDB(itemId, item);
+
+  res.redirect("/items");
 };

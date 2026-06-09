@@ -24,6 +24,10 @@ async function insertItem({ item, price }) {
   ]);
 }
 
+async function updateItemDB(id, item) {
+  await pool.query("UPDATE items SET item = ($1) WHERE id = ($2)", [item, id]);
+}
+
 async function insertCategory({ category }) {
   await pool.query("INSERT INTO categories (category) VALUES ($1)", [category]);
 }
@@ -51,4 +55,5 @@ module.exports = {
   getCategory,
   getItem,
   updateCategoryDB,
+  updateItemDB,
 };
