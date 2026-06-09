@@ -20,6 +20,11 @@ app.use("/categories", categoriesRouter);
 app.use("/search", searchRouter);
 app.use("/profile", profileRouter);
 
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(err.statusCode || 500).send(err.message);
+});
+
 const PORT = 3000;
 app.listen(PORT, (error) => {
   if (error) {

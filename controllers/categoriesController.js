@@ -28,3 +28,9 @@ exports.categoryUpdatePost = async (req, res) => {
   const { category } = await getCategory(req.params.id);
   res.send("Category updated");
 };
+
+exports.getCategoryItems = async (req, res) => {
+  const categories = await getAllCategoriesDB();
+
+  res.render("categoryItems", { categories: categories });
+};

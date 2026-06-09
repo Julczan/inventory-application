@@ -6,8 +6,8 @@ const {
   postCategory,
   categoryUpdateGet,
   categoryUpdatePost,
+  getCategoryItems,
 } = require("../controllers/categoriesController");
-const { getCategoryItems } = require("../controllers/itemsController");
 
 const categoriesRouter = Router();
 

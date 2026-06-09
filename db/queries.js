@@ -9,6 +9,7 @@ async function getItem(itemId) {
   const { rows } = await pool.query("SELECT * FROM items WHERE id = ($1)", [
     itemId,
   ]);
+
   return rows;
 }
 
