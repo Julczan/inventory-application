@@ -5,6 +5,13 @@ async function getAllItemsDB() {
   return rows;
 }
 
+async function getItem(itemId) {
+  const { rows } = await pool.query("SELECT * FROM items WHERE id = ($1)", [
+    itemId,
+  ]);
+  return rows;
+}
+
 async function getAllCategoriesDB() {
   const { rows } = await pool.query("SELECT * FROM categories");
   return rows;
@@ -35,4 +42,5 @@ module.exports = {
   getAllCategoriesDB,
   insertCategory,
   getCategory,
+  getItem,
 };

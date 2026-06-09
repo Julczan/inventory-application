@@ -2,11 +2,13 @@ const {
   getAllItemsDB,
   insertItem,
   getAllCategoriesDB,
+  getItem,
 } = require("../db/queries");
 
 exports.getAllItems = async (req, res) => {
   const items = await getAllItemsDB();
-  res.render("itemsList", { items: items });
+  const categories = await getAllCategoriesDB();
+  res.render("itemsList", { items: items, categories: categories });
 };
 
 exports.getCategoryItems = async (req, res) => {
@@ -19,8 +21,11 @@ exports.addItemGet = (req, res) => {
   res.render("addItemForm");
 };
 
-exports.getItemInfo = (req, res) => {
-  res.render("itemInfo");
+exports.getItemInfo = async (req, res) => {
+  const categories = await getAllCategoriesDB();
+  const item = await getItem(req.params.itemId);
+
+  res.render("itemInfo", { item: item[0], categories: categories });
 };
 
 exports.postItem = async (req, res) => {

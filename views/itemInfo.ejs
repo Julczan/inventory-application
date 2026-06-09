@@ -9,7 +9,11 @@
   <body>
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
-    <h1>(Name) details</h1>
-    <div>Item info will be here</div>
+    <h1>
+      <%= item.item %>
+      details
+    </h1>
+    Price:
+    <%= item.price %>
   </body>
 </html>
