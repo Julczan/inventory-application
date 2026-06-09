@@ -8,8 +8,12 @@
   </head>
   <body>
     <h1>Update item</h1>
+    <%- include("partials/errors.ejs") %>
     <form action="/items/<%= item.id %>/update" method="post">
+      <label for="item">Update Item name:</label>
       <input type="text" name="item" value="<%= item.item %>" />
+      <label for="price">Update Item price:</label>
+      <input type="number" name="price" value="<%= item.price %>" />
       <button type="submit">Update item</button>
     </form>
   </body>

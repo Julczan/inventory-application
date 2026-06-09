@@ -7,6 +7,15 @@ const {
 } = require("../db/queries");
 const CustomNotFoundError = require("../errors/customNotFoundError");
 
+const { body, validationResult, matchedData } = require("express-validator");
+
+const validateItem = [
+  body("item")
+    .isLength({ min: 1, max: 20 })
+    .withMessage(`Item must be between 1 and 20 characters`),
+  body("price").isNumeric().withMessage("Price must be a number"),
+];
+
 exports.getAllItems = async (req, res) => {
   const items = await getAllItemsDB();
   const categories = await getAllCategoriesDB();
@@ -28,11 +37,20 @@ exports.getItemInfo = async (req, res) => {
   res.render("itemInfo", { item: item[0], categories: categories });
 };
 
-exports.postItem = async (req, res) => {
-  const { item, price } = req.body;
-  await insertItem({ item, price });
-  res.redirect("/items");
-};
+exports.postItem = [
+  validateItem,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("addItemForm", {
+        errors: errors.array(),
+      });
+    }
+    const { item, price } = matchedData(req);
+    await insertItem({ item, price });
+    res.redirect("/items");
+  },
+];
 
 exports.itemUpdateGet = async (req, res) => {
   const categories = await getAllCategoriesDB();
@@ -45,11 +63,22 @@ exports.itemUpdateGet = async (req, res) => {
   res.render("updateItem", { item: item[0] });
 };
 
-exports.itemUpdatePost = async (req, res) => {
-  const { item } = req.body;
-  const { itemId } = req.params;
+exports.itemUpdatePost = [
+  validateItem,
+  async (req, res) => {
+    const oldItem = await getItem(req.params.itemId);
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("updateItem", {
+        item: oldItem[0],
+        errors: errors.array(),
+      });
+    }
+    const { item, price } = matchedData(req);
+    const { itemId } = req.params;
 
-  await updateItemDB(itemId, item);
+    await updateItemDB(itemId, { item, price });
 
-  res.redirect("/items");
-};
+    res.redirect("/items");
+  },
+];

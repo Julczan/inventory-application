@@ -8,6 +8,7 @@
   </head>
   <body>
     <h1>Add item</h1>
+    <%- include("partials/errors.ejs") %>
     <form action="/items/add" method="post">
       <label for="item">Item name:</label>
       <input type="text" name="item" id="item" />
