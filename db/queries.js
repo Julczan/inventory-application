@@ -9,7 +9,6 @@ async function getItem(itemId) {
   const { rows } = await pool.query("SELECT * FROM items WHERE id = ($1)", [
     itemId,
   ]);
-
   return rows;
 }
 
@@ -37,6 +36,13 @@ async function getCategory(categoryId) {
   return rows;
 }
 
+async function updateCategoryDB(id, category) {
+  await pool.query("UPDATE categories SET category = ($1) WHERE id = ($2)", [
+    category,
+    id,
+  ]);
+}
+
 module.exports = {
   insertItem,
   getAllItemsDB,
@@ -44,4 +50,5 @@ module.exports = {
   insertCategory,
   getCategory,
   getItem,
+  updateCategoryDB,
 };
