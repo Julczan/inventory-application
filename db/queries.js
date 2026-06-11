@@ -18,10 +18,18 @@ async function getAllCategoriesDB() {
 }
 
 async function insertItem({ item, price }) {
-  await pool.query("INSERT INTO items (item, price) VALUES ($1, $2)", [
-    item,
-    price,
-  ]);
+  const { rows } = await pool.query(
+    "INSERT INTO items (item, price) VALUES ($1, $2) RETURNING *",
+    [item, price],
+  );
+  return rows;
+}
+
+async function assignItemToCategory(categoryId, itemId) {
+  await pool.query(
+    "INSERT INTO category_items (category_id, item_id) VALUES ($1, $2)",
+    [categoryId, itemId],
+  );
 }
 
 async function updateItemDB(id, { item, price }) {
@@ -59,4 +67,5 @@ module.exports = {
   getItem,
   updateCategoryDB,
   updateItemDB,
+  assignItemToCategory,
 };

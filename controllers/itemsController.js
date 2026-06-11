@@ -4,6 +4,7 @@ const {
   getAllCategoriesDB,
   getItem,
   updateItemDB,
+  assignItemToCategory,
 } = require("../db/queries");
 const CustomNotFoundError = require("../errors/customNotFoundError");
 
@@ -16,6 +17,7 @@ const validateItem = [
     .isLength({ min: 1, max: 20 })
     .withMessage(`Item must be between 1 and 20 characters`),
   body("price").isNumeric().withMessage("Price must be a number"),
+  body("category"),
 ];
 
 exports.getAllItems = async (req, res) => {
@@ -24,8 +26,10 @@ exports.getAllItems = async (req, res) => {
   res.render("itemsList", { items: items, categories: categories });
 };
 
-exports.addItemGet = (req, res) => {
-  res.render("addItemForm");
+exports.addItemGet = async (req, res) => {
+  const categories = await getAllCategoriesDB();
+
+  res.render("addItemForm", { categories: categories });
 };
 
 exports.getItemInfo = async (req, res) => {
@@ -48,8 +52,18 @@ exports.postItem = [
         errors: errors.array(),
       });
     }
-    const { item, price } = matchedData(req);
-    await insertItem({ item, price });
+    const { item, price, category } = matchedData(req);
+
+    const insertedItem = await insertItem({ item, price });
+
+    if (Array.isArray(category)) {
+      category.forEach(async (categoryId) => {
+        await assignItemToCategory(categoryId, insertedItem[0].id);
+      });
+    } else {
+      await assignItemToCategory(category, insertedItem[0].id);
+    }
+
     res.redirect("/items");
   },
 ];
@@ -62,7 +76,7 @@ exports.itemUpdateGet = async (req, res) => {
     throw new CustomNotFoundError("Item not found");
   }
 
-  res.render("updateItem", { item: item[0] });
+  res.render("updateItem", { item: item[0], categories: categories });
 };
 
 exports.itemUpdatePost = [
@@ -76,7 +90,7 @@ exports.itemUpdatePost = [
         errors: errors.array(),
       });
     }
-    const { item, price } = matchedData(req);
+    const { item, price, category } = matchedData(req);
     const { itemId } = req.params;
 
     await updateItemDB(itemId, { item, price });

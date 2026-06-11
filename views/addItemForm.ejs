@@ -14,6 +14,14 @@
       <input type="text" name="item" id="item" required />
       <label for="price">Item price:</label>
       <input type="number" name="price" required />
+      <label for="category">Item categories:</label>
+      <% if(categories.length !== 0) { %>
+      <select name="category" multiple size="1" required>
+        <% categories.forEach(category => { %>
+        <option value="<%= category.id %>"><%= category.category %></option>
+        <% });   %>
+        <% } %>
+      </select>
       <button type="submit">Add item</button>
     </form>
   </body>
