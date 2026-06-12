@@ -9,13 +9,14 @@
   <body>
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
+    <a href="/items/add"><button>Add new item</button></a>
     <% if(items.length !== 0) { %>
     <h1>Items(<%= items.length %>)</h1>
     <% items.forEach((item) => { %>
     <%- include("partials/item", {item:item}) %>
     <% });   %>
     <% }else { %>
-    No items found.
+    <div>No items found.</div>
     <% } %>
   </body>
 </html>
