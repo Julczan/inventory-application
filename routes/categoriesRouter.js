@@ -7,6 +7,7 @@ const {
   categoryUpdateGet,
   categoryUpdatePost,
   getCategoryItems,
+  categoryDelete,
 } = require("../controllers/categoriesController");
 
 const categoriesRouter = Router();
@@ -22,5 +23,7 @@ categoriesRouter.get("/:categoryId", getCategoryItems);
 categoriesRouter.get("/:categoryId/update", categoryUpdateGet);
 
 categoriesRouter.post("/:categoryId/update", categoryUpdatePost);
+
+categoriesRouter.post("/:categoryId/delete", categoryDelete);
 
 module.exports = categoriesRouter;

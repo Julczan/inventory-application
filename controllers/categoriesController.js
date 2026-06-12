@@ -4,6 +4,8 @@ const {
   getCategory,
   updateCategoryDB,
   getAllItemsForCategory,
+  deleteCategoryFromDB,
+  deleteCategoryFromItem,
 } = require("../db/queries");
 const CustomNotFoundError = require("../errors/customNotFoundError");
 
@@ -82,4 +84,10 @@ exports.getCategoryItems = async (req, res) => {
     categoryItems: categoryItems,
     category: category[0],
   });
+};
+
+exports.categoryDelete = async (req, res) => {
+  await deleteCategoryFromDB(req.params.categoryId);
+  await deleteCategoryFromItem(req.params.categoryId);
+  res.redirect("/categories");
 };

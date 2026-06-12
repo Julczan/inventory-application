@@ -1,9 +1,12 @@
 <aside>
   <ul>
-    <% if(categories){ %>
+    <% if(categories.length !== 0){ %>
     <% categories.forEach(category => { %>
     <li><%= category.category %></li>
     <% }); %>
+    <% }else{ %>
+    No categories found
+    <a href="categories/add"><button>Add new category</button></a>
     <% } %>
   </ul>
 </aside>
