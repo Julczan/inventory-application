@@ -80,9 +80,11 @@ async function getCategoriesforItem(itemId) {
 
 async function getAllItemsForCategory(categoryId) {
   const { rows } = await pool.query(
-    "SELECT category, item, price FROM categories INNER JOIN category_items ON category_id = categories.id INNER JOIN items ON item_id = items.id WHERE categories.id = ($1);",
+    "SELECT category, item, price, item_id AS id FROM categories INNER JOIN category_items ON category_id = categories.id INNER JOIN items ON item_id = items.id WHERE categories.id = ($1);",
     [categoryId],
   );
+  console.log(rows);
+
   return rows;
 }
 

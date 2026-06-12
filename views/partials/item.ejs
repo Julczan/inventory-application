@@ -1,7 +1,7 @@
 <div class="item">
   <div><%= item.item %></div>
   <div><%= item.price %></div>
-  <a href="items/<%= item.id %>/update">
+  <a href="/items/<%= item.id %>/update">
     <button>Update item</button>
   </a>
   <form action="/items/<%= item.id %>/delete" method="post" name="itemId">

@@ -61,9 +61,11 @@ exports.postItem = [
   validateItem,
   async (req, res) => {
     const errors = validationResult(req);
+    const categories = await getAllCategoriesDB();
     if (!errors.isEmpty()) {
       return res.status(400).render("addItemForm", {
         errors: errors.array(),
+        categories: categories,
       });
     }
     const { item, price, category } = matchedData(req);

@@ -9,6 +9,9 @@
   <body>
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
+    <a href="/categories/add">
+      <button>Add a new category</button>
+    </a>
     <h1>List of all categories</h1>
     <% if(categories.length !== 0) { %>
     <% categories.forEach(category => { %>
