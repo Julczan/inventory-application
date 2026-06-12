@@ -102,6 +102,14 @@ async function deleteCategoryFromItem(categoryId) {
   ]);
 }
 
+async function getSearchItems(substing) {
+  const { rows } = await pool.query(
+    "SELECT * FROM items WHERE item ILIKE ($1)",
+    [`${substing}%`],
+  );
+  return rows;
+}
+
 module.exports = {
   insertItem,
   getAllItemsDB,
@@ -119,4 +127,5 @@ module.exports = {
   deleteItemFromDB,
   deleteCategoryFromDB,
   deleteCategoryFromItem,
+  getSearchItems,
 };

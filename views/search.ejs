@@ -7,7 +7,13 @@
     <title>Found items</title>
   </head>
   <body>
+    <%- include("partials/searchBar") %>
+    <%- include("partials/sidebar") %>
     <h1>Found items with (subst)</h1>
-    <div>List of found items / Items not found</div>
+    <% if(foundItems.length !== 0){ %>
+    <% foundItems.forEach(item => { %>
+    <%- include("partials/item", {item: item }) %>
+    <% }); %>
+    <% } %>
   </body>
 </html>
