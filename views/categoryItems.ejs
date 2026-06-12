@@ -9,9 +9,6 @@
   <body>
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
-    <a href="/categories/<%= category.id %>/update">
-      <button>Update category</button>
-    </a>
     <form
       action="/categories/<%= category.id %>/delete"
       method="post"
@@ -26,6 +23,9 @@
         Delete this category
       </button>
     </form>
+    <a href="/categories/<%= category.id %>/update">
+      <button>Update this category</button>
+    </a>
     <h1>
       List of all items in a
       <%= category.category %>
