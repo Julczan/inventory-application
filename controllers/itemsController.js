@@ -7,6 +7,8 @@ const {
   assignItemToCategory,
   getCategoriesforItem,
   getCategoriesForAllItems,
+  updateAssignItemToCategory,
+  deleteItemFromCategory,
 } = require("../db/queries");
 const CustomNotFoundError = require("../errors/customNotFoundError");
 
@@ -24,13 +26,11 @@ const validateItem = [
 
 exports.getAllItems = async (req, res) => {
   const categories = await getAllCategoriesDB();
-  const itemsCategories = await getCategoriesForAllItems();
-  // const itemsCategories = await getAllItemsDB();
-
-  console.log(itemsCategories);
+  // const itemsCategories = await getCategoriesForAllItems();
+  const items = await getAllItemsDB();
 
   res.render("itemsList", {
-    itemsCategories: itemsCategories,
+    items: items,
     categories: categories,
   });
 };
@@ -102,17 +102,28 @@ exports.itemUpdatePost = [
   validateItem,
   async (req, res) => {
     const oldItem = await getItem(req.params.itemId);
+    const oldItemCategories = await getCategoriesforItem(req.params.itemId);
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).render("updateItem", {
         item: oldItem[0],
+        itemCategories: oldItemCategories,
         errors: errors.array(),
       });
     }
     const { item, price, category } = matchedData(req);
     const { itemId } = req.params;
 
-    await updateItemDB(itemId, { item, price });
+    await deleteItemFromCategory(itemId);
+    const updatedItem = await updateItemDB(itemId, { item, price });
+
+    if (Array.isArray(category)) {
+      category.forEach(async (categoryId) => {
+        await assignItemToCategory(categoryId, updatedItem[0].id);
+      });
+    } else {
+      await assignItemToCategory(category, updatedItem[0].id);
+    }
 
     res.redirect("/items");
   },

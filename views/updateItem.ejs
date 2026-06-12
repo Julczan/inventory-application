@@ -15,11 +15,12 @@
       <label for="price">Update Item price:</label>
       <input type="number" name="price" value="<%= item.price %>" />
       <% if(categories.length !== 0) { %>
-      <select name="category" multiple size="1">
+      <% itemCategories.forEach(category => { %>
+      <span><%= category.category %></span>
+      <% }); %>
+      <select name="category" multiple size="1" required>
         <% categories.forEach(category => { %>
-        <option value="<%= category.category %>">
-          <%= category.category %>
-        </option>
+        <option value="<%= category.id %>"><%= category.category %></option>
         <% });   %>
         <% } %>
       </select>

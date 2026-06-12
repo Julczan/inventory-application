@@ -33,10 +33,15 @@ async function assignItemToCategory(categoryId, itemId) {
 }
 
 async function updateItemDB(id, { item, price }) {
-  await pool.query(
-    "UPDATE items SET (item, price) = ($1, $2) WHERE id = ($3)",
+  const { rows } = await pool.query(
+    "UPDATE items SET (item, price) = ($1, $2) WHERE id = ($3) RETURNING *",
     [item, price, id],
   );
+  return rows;
+}
+
+async function deleteItemFromCategory(itemId) {
+  await pool.query("DELETE FROM category_items WHERE item_id = ($1)", [itemId]);
 }
 
 async function insertCategory({ category }) {
@@ -94,4 +99,5 @@ module.exports = {
   getCategoriesforItem,
   getAllItemsForCategory,
   getCategoriesForAllItems,
+  deleteItemFromCategory,
 };
