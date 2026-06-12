@@ -7,6 +7,7 @@ const {
   postItem,
   itemUpdateGet,
   itemUpdatePost,
+  itemDelete,
 } = require("../controllers/itemsController");
 
 const itemRouter = Router();
@@ -22,5 +23,7 @@ itemRouter.get("/:itemId", getItemInfo);
 itemRouter.get("/:itemId/update", itemUpdateGet);
 
 itemRouter.post("/:itemId/update", itemUpdatePost);
+
+itemRouter.post("/:itemId/delete", itemDelete);
 
 module.exports = itemRouter;

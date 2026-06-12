@@ -7,8 +7,8 @@ const {
   assignItemToCategory,
   getCategoriesforItem,
   getCategoriesForAllItems,
-  updateAssignItemToCategory,
   deleteItemFromCategory,
+  deleteItemFromDB,
 } = require("../db/queries");
 const CustomNotFoundError = require("../errors/customNotFoundError");
 
@@ -101,6 +101,7 @@ exports.itemUpdateGet = async (req, res) => {
 exports.itemUpdatePost = [
   validateItem,
   async (req, res) => {
+    const categories = await getAllCategoriesDB();
     const oldItem = await getItem(req.params.itemId);
     const oldItemCategories = await getCategoriesforItem(req.params.itemId);
     const errors = validationResult(req);
@@ -108,6 +109,7 @@ exports.itemUpdatePost = [
       return res.status(400).render("updateItem", {
         item: oldItem[0],
         itemCategories: oldItemCategories,
+        categories: categories,
         errors: errors.array(),
       });
     }
@@ -128,3 +130,9 @@ exports.itemUpdatePost = [
     res.redirect("/items");
   },
 ];
+
+exports.itemDelete = async (req, res) => {
+  await deleteItemFromDB(req.params.itemId);
+  await deleteItemFromCategory(req.params.itemId);
+  res.redirect("/items");
+};

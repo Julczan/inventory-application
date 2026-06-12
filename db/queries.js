@@ -86,6 +86,10 @@ async function getAllItemsForCategory(categoryId) {
   return rows;
 }
 
+async function deleteItemFromDB(itemId) {
+  await pool.query("DELETE FROM items WHERE id = ($1)", [itemId]);
+}
+
 module.exports = {
   insertItem,
   getAllItemsDB,
@@ -100,4 +104,5 @@ module.exports = {
   getAllItemsForCategory,
   getCategoriesForAllItems,
   deleteItemFromCategory,
+  deleteItemFromDB,
 };
