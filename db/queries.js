@@ -58,6 +58,13 @@ async function updateCategoryDB(id, category) {
   ]);
 }
 
+async function getCategoriesForAllItems() {
+  const { rows } = await pool.query(
+    "SELECT category, item, price FROM categories INNER JOIN category_items ON category_id = categories.id RIGHT JOIN items ON item_id = items.id;",
+  );
+  return rows;
+}
+
 async function getCategoriesforItem(itemId) {
   const { rows } = await pool.query(
     "SELECT category, item FROM categories INNER JOIN category_items ON category_id = categories.id INNER JOIN items ON item_id = items.id WHERE items.id = ($1);",
@@ -86,4 +93,5 @@ module.exports = {
   assignItemToCategory,
   getCategoriesforItem,
   getAllItemsForCategory,
+  getCategoriesForAllItems,
 };

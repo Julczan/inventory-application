@@ -18,6 +18,8 @@
     <% categoryItems.forEach(item => { %>
     <%- include("partials/item", {item: item }) %>
     <% }); %>
+    <% }else{ %>
+    No items in this category.
     <% } %>
   </body>
 </html>

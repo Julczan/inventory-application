@@ -9,10 +9,10 @@
   <body>
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
-    <h1>Items(count)</h1>
-    <% if(items.length !== 0) { %>
-    <% items.forEach(item => { %>
-    <%- include("partials/item", {item: item}) %>
+    <% if(itemsCategories.length !== 0) { %>
+    <h1>Items(<%= itemsCategories.length %>)</h1>
+    <% itemsCategories.forEach((itemCategory) => { %>
+    <%- include("partials/item", {item: itemCategory}) %>
     <% });   %>
     <% }else { %>
     No items found.

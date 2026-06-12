@@ -15,5 +15,12 @@
     </h1>
     Price:
     <%= item.price %>
+    <div class="categories">
+      Categories: <% if(itemCategories){ %> <%
+      itemCategories.forEach(itemCategory => { %>
+      <span><%= itemCategory.category %></span>
+      <% }); %>
+      <% } %>
+    </div>
   </body>
 </html>

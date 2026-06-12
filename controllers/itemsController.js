@@ -5,8 +5,8 @@ const {
   getItem,
   updateItemDB,
   assignItemToCategory,
-  getItemCategories,
   getCategoriesforItem,
+  getCategoriesForAllItems,
 } = require("../db/queries");
 const CustomNotFoundError = require("../errors/customNotFoundError");
 
@@ -23,9 +23,16 @@ const validateItem = [
 ];
 
 exports.getAllItems = async (req, res) => {
-  const items = await getAllItemsDB();
   const categories = await getAllCategoriesDB();
-  res.render("itemsList", { items: items, categories: categories });
+  const itemsCategories = await getCategoriesForAllItems();
+  // const itemsCategories = await getAllItemsDB();
+
+  console.log(itemsCategories);
+
+  res.render("itemsList", {
+    itemsCategories: itemsCategories,
+    categories: categories,
+  });
 };
 
 exports.addItemGet = async (req, res) => {
@@ -37,12 +44,17 @@ exports.addItemGet = async (req, res) => {
 exports.getItemInfo = async (req, res) => {
   const categories = await getAllCategoriesDB();
   const item = await getItem(req.params.itemId);
+  const itemCategories = await getCategoriesforItem(req.params.itemId);
 
   if (!item[0]) {
     throw new CustomNotFoundError("Item not found");
   }
 
-  res.render("itemInfo", { item: item[0], categories: categories });
+  res.render("itemInfo", {
+    item: item[0],
+    categories: categories,
+    itemCategories: itemCategories,
+  });
 };
 
 exports.postItem = [
