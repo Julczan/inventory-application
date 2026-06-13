@@ -83,6 +83,7 @@ input {
   background-color: var(--purple);
   border: 1px solid var(--white);
   border-radius: 5px;
+  color: var(--white);
 }
 
 nav {
@@ -91,6 +92,7 @@ nav {
   align-items: center;
   background-color: var(--purple);
   justify-content: center;
+  gap: 10px;
 }
 
 .nav-buttons {
@@ -121,4 +123,26 @@ button {
 
 .menu {
   color: var(--white);
+}
+
+.sidebar {
+  height: 100%;
+  position: fixed;
+  width: 0;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  padding-top: 60px;
+  transition: 0.5s;
+}
+
+#sidebarC {
+  display: none;
+}
+
+#sidebarC:checked ~ .sidebar {
+  visibility: visible;
+  width: 150px;
 }

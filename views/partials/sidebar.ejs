@@ -1,4 +1,8 @@
-<aside>
+<input type="checkbox" id="sidebarC" />
+<aside class="sidebar">
+  <label for="sidebarC" id="siebarL">
+    <i class="fa-solid fa-x menu"></i>
+  </label>
   <% if(categories.length !== 0){ %>
   <% categories.forEach(category => { %>
   <a href="/categories/<%= category.id %>">
