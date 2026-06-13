@@ -68,12 +68,57 @@ h6 {
 }
 
 body {
-  background-color: black;
-  color: white;
+  --background-dark: #101419;
+  --white: #fcfffc;
+  --background-light: #a7754d;
+  --btn-primary: #758ecd;
+  --purple: #52154e;
+  background-color: #52154ea3;
+  font-family: sans-serif;
+  color: var(--text);
+  display: grid;
+  grid-template-rows: 100px 1fr;
 }
+input {
+  background-color: var(--purple);
+  border: 1px solid var(--white);
+  border-radius: 5px;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--purple);
+  justify-content: center;
+}
+
+.nav-buttons {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+}
+
 .item {
   color: white;
 }
 .category {
   color: white;
+}
+
+button {
+  background-color: #52154e;
+  color: white;
+  border: 0;
+  border-radius: 4px;
+  text-decoration: none;
+  user-select: none;
+  touch-action: manipulation;
+  white-space: nowrap;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.menu {
+  color: var(--white);
 }

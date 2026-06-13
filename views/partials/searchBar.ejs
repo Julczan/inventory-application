@@ -1,11 +1,19 @@
 <nav>
-  <a href="/items"><button>See all items</button></a>
-  <a href="/categories"><button>See all categories</button></a>
-  <div class="search">
-    <form action="/search" method="get">
-      <label for="searchItem">Find item:</label>
-      <input type="text" name="searchItem" />
-      <button type="submit">Search</button>
-    </form>
+  <form action="/search" method="get">
+    <i class="fa-solid fa-bars menu"></i>
+    <!-- <label for="searchItem">Find item:</label> -->
+    <input
+      type="text"
+      name="searchItem"
+      id="searchItem"
+      placeholder="Search..."
+    />
+    <button type="submit">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+  </form>
+  <div class="nav-buttons">
+    <a href="/items"><button>Items</button></a>
+    <a href="/categories"><button>Categories</button></a>
   </div>
 </nav>
