@@ -13,14 +13,22 @@
   <body>
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
-    <a href="/items/add"><button>Add new item</button></a>
-    <% if(items.length !== 0) { %>
-    <h1>Items(<%= items.length %>)</h1>
-    <% items.forEach((item) => { %>
-    <%- include("partials/item", {item:item}) %>
-    <% });   %>
-    <% }else { %>
-    <div>No items found.</div>
-    <% } %>
+    <div class="itemlist list">
+      <div class="title-container">
+        <a href="/items/add" class="add-btn items"
+          ><button>
+            Add new
+            <i class="fa-solid fa-plus"></i></button
+        ></a>
+        <% if(items.length !== 0) { %>
+        <h2 class="title">Items(<%= items.length %>)</h2>
+      </div>
+      <% items.forEach((item) => { %>
+      <%- include("partials/item", {item:item}) %>
+      <% });   %>
+      <% }else { %>
+      <div>No items found.</div>
+      <% } %>
+    </div>
   </body>
 </html>

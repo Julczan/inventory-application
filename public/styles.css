@@ -68,31 +68,46 @@ h6 {
 }
 
 body {
-  --background-dark: #101419;
-  --white: #fcfffc;
-  --background-light: #a7754d;
-  --btn-primary: #758ecd;
-  --purple: #52154e;
-  background-color: #52154ea3;
+  --background-dark: #22223b;
+  --text: #edf2f4;
+  --background-light: #4a4e69;
+  --btn-primary: #94d2bd;
+  --btn: #c9ada7;
+  --navbar: rgb(74, 78, 105, 0.8);
+  --border: #9a8c98;
+  --text-black: black;
+  background-color: var(--background-dark);
   font-family: sans-serif;
   color: var(--text);
   display: grid;
   grid-template-rows: 100px 1fr;
 }
 input {
-  background-color: var(--purple);
-  border: 1px solid var(--white);
+  background-color: var(--background-light);
+  border: 1px solid var(--text);
   border-radius: 5px;
-  color: var(--white);
+  color: var(--text);
 }
 
 nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: var(--purple);
+  background-color: var(--navbar);
+  backdrop-filter: blur(10px);
   justify-content: center;
   gap: 10px;
+  position: sticky;
+  top: 0px;
+}
+
+a {
+  text-decoration: none;
+  color: var(--text);
+}
+
+.nav-btn {
+  background-color: var(--navbar) !important;
 }
 
 .nav-buttons {
@@ -100,17 +115,13 @@ nav {
   display: flex;
   justify-content: space-around;
 }
-
-.item {
-  color: white;
-}
 .category {
   color: white;
 }
 
 button {
-  background-color: #52154e;
-  color: white;
+  background-color: var(--border);
+  color: var(--text-black);
   border: 0;
   border-radius: 4px;
   text-decoration: none;
@@ -118,11 +129,15 @@ button {
   touch-action: manipulation;
   white-space: nowrap;
   cursor: pointer;
-  font-weight: bold;
 }
 
 .menu {
   color: var(--white);
+}
+
+.close-btn {
+  padding-bottom: 20px;
+  align-self: flex-end;
 }
 
 .sidebar {
@@ -132,10 +147,14 @@ button {
   z-index: 1;
   top: 0;
   left: 0;
-  background-color: #111;
   overflow-x: hidden;
-  padding-top: 60px;
   transition: 0.5s;
+  background-color: var(--navbar);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  gap: 10px;
 }
 
 #sidebarC {
@@ -145,4 +164,65 @@ button {
 #sidebarC:checked ~ .sidebar {
   visibility: visible;
   width: 150px;
+  padding: 5px;
+}
+
+.add-category-btn {
+  margin-top: 20px;
+  background-color: var(--background-light);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.category-btn {
+  border: 2px solid var(--border);
+  background-color: var(--background-light);
+  color: var(--text);
+  width: 100%;
+}
+
+.itemlist {
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px;
+}
+
+.item {
+  background-color: var(--background-light);
+  text-decoration: none;
+  font-size: 1.1rem;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 5px;
+  border: 2px solid var(--border);
+}
+
+.item-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.title {
+  align-self: center;
+  color: var(--text);
+  font-weight: bold;
+}
+
+.add-btn {
+  align-self: center;
+  font-weight: bold;
+  border: solid 2px var(--border);
+  border-radius: 5px;
+}
+
+.title-container {
+  display: flex;
+  justify-content: space-around;
 }

@@ -1,16 +1,18 @@
 <input type="checkbox" id="sidebarC" />
 <aside class="sidebar">
-  <label for="sidebarC" id="siebarL">
+  <label for="sidebarC" id="siebarL" class="close-btn">
     <i class="fa-solid fa-x menu"></i>
   </label>
   <% if(categories.length !== 0){ %>
   <% categories.forEach(category => { %>
   <a href="/categories/<%= category.id %>">
-    <button><%= category.category %></button>
+    <button class="category-btn"><%= category.category %></button>
   </a>
   <% }); %>
   <% }else{ %>
   No categories found
   <% } %>
-  <a href="/categories/add"><button>Add new category</button></a>
+  <a href="/categories/add"
+    ><button class="add-category-btn">Add new category</button></a
+  >
 </aside>

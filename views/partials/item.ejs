@@ -1,17 +1,33 @@
-<a href="/items/<%= item.id %>" class="item">
-  <div>
-    <div><%= item.item %></div>
-    <div><%= item.price %></div>
-    <a href="/items/<%= item.id %>/update">
-      <button>Update item</button>
-    </a>
-    <form action="/items/<%= item.id %>/delete" method="post" name="itemId">
-      <button
-        type="submit"
-        onclick="return confirm('Are you sure you want to delete this item?');"
-      >
-        Delete item
-      </button>
-    </form>
+<a href="/items/<%= item.id %>">
+  <div class="item">
+    <div class="item-info">
+      <div>
+        <i class="fa-solid fa-box"></i>
+        <%= item.item %>
+      </div>
+      <div>
+        <i class="fa-solid fa-dollar-sign"></i>
+        <%= item.price %>
+      </div>
+    </div>
+    <div class="item-btns">
+      <a href="/items/<%= item.id %>/update">
+        <button aria-label="edit item" class="edit btn">
+          <i class="fa-regular fa-pen-to-square"></i>
+        </button>
+      </a>
+      <form action="/items/<%= item.id %>/delete" method="post" name="itemId">
+        <button
+          type="submit"
+          onclick="
+            return confirm('Are you sure you want to delete this item?');
+          "
+          aria-label="delete item"
+          class="delete btn"
+        >
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </form>
+    </div>
   </div>
 </a>
