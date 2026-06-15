@@ -253,6 +253,12 @@ button {
   width: 100%;
 }
 
+.btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .form-title,
 .detail-title {
   justify-self: center;

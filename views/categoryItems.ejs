@@ -13,34 +13,43 @@
   <body>
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
-    <form
-      action="/categories/<%= category.id %>/delete"
-      method="post"
-      name="categoryId"
-    >
-      <button
-        type="submit"
-        onclick="
-          return confirm('Are you sure you want to delete this category?');
-        "
-      >
-        Delete this category
-      </button>
-    </form>
-    <a href="/categories/<%= category.id %>/update">
-      <button>Update this category</button>
-    </a>
-    <h1>
-      List of all items in a
-      <%= category.category %>
-      category
-    </h1>
-    <% if(categoryItems.length !== 0) { %>
-    <% categoryItems.forEach(item => { %>
-    <%- include("partials/item", {item: item }) %>
-    <% }); %>
-    <% }else{ %>
-    No items in this category.
-    <% } %>
+    <div class="list">
+      <div class="title-container">
+        <div class="btns">
+          <form
+            action="/categories/<%= category.id %>/delete"
+            method="post"
+            name="categoryId"
+          >
+            <button
+              type="submit"
+              onclick="
+                return confirm(
+                  'Are you sure you want to delete this category?',
+                );
+              "
+              aria-label="delete category"
+            >
+              <i class="fa-solid fa-trash"></i>
+              Category
+            </button>
+          </form>
+          <a href="/categories/<%= category.id %>/update">
+            <button aria-label="Update category">
+              <i class="fa-regular fa-pen-to-square"></i>
+              Category
+            </button>
+          </a>
+        </div>
+        <h2 class="title">Items in <%= category.category %></h2>
+      </div>
+      <% if(categoryItems.length !== 0) { %>
+      <% categoryItems.forEach(item => { %>
+      <%- include("partials/item", {item: item }) %>
+      <% }); %>
+      <% }else{ %>
+      No items in this category.
+      <% } %>
+    </div>
   </body>
 </html>
