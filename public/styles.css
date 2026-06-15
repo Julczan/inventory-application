@@ -204,7 +204,8 @@ button {
   .add-form,
   .update-form,
   .form-title,
-  .detail-title {
+  .detail-title,
+  .errors {
     grid-column: 3;
   }
 }
