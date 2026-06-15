@@ -13,16 +13,23 @@
   <body>
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
-    <a href="/categories/add">
-      <button>Add a new category</button>
-    </a>
-    <h1>List of all categories</h1>
-    <% if(categories.length !== 0) { %>
-    <% categories.forEach(category => { %>
-    <%- include("partials/category", {category: category}) %>
-    <% });   %>
-    <% }else { %>
-    No categories found.
-    <% } %>
+    <div class="list">
+      <div class="title-container">
+        <a href="/categories/add" class="add-btn">
+          <button>
+            Add new
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </a>
+        <% if(categories.length !== 0) { %>
+        <h2 class="title">Categories (<%= categories.length %>)</h2>
+      </div>
+      <% categories.forEach(category => { %>
+      <%- include("partials/category", {category: category}) %>
+      <% });   %>
+      <% }else { %>
+      No categories found.
+      <% } %>
+    </div>
   </body>
 </html>

@@ -181,7 +181,7 @@ button {
   width: 100%;
 }
 
-.itemlist {
+.list {
   padding-top: 20px;
   display: flex;
   flex-direction: column;
@@ -189,7 +189,8 @@ button {
   margin: 10px;
 }
 
-.item {
+.item,
+.category {
   background-color: var(--background-light);
   text-decoration: none;
   font-size: 1.1rem;
@@ -203,7 +204,7 @@ button {
   border: 2px solid var(--border);
 }
 
-.item-btns {
+.btns-container {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
