@@ -11,25 +11,35 @@
     <title>Update item</title>
   </head>
   <body>
-    <h1>Update item</h1>
+    <h2 class="title form-title">Update item</h2>
     <%- include("partials/errors.ejs") %>
-    <form action="/items/<%= item.id %>/update" method="post">
-      <label for="item">Update Item name:</label>
-      <input type="text" name="item" value="<%= item.item %>" />
-      <label for="price">Update Item price:</label>
-      <input type="number" name="price" value="<%= item.price %>" />
+    <form
+      action="/items/<%= item.id %>/update"
+      method="post"
+      class="update-form"
+    >
+      <label for="item">Name:</label>
+      <input type="text" name="item" value="<%= item.item %>" id="item" />
+      <label for="price">Price:</label>
+      <input type="number" name="price" id="price" value="<%= item.price %>" />
       <% if(categories.length !== 0) { %>
-      Item categories: <% itemCategories.forEach(category => { %>
-      <span><%= category.category %></span>
+      Categories: <% itemCategories.forEach(category => { %>
+      <div>
+        <i class="fa-solid fa-list"></i>
+        <%= category.category %>
+      </div>
       <% }); %>
-      <label for="category">Select new categories:</label>
-      <select name="category" multiple size="1" required>
+      <label for="category">New categories:</label>
+      <select name="category" multiple size="1" id="category" required>
         <% categories.forEach(category => { %>
         <option value="<%= category.id %>"><%= category.category %></option>
         <% });   %>
         <% } %>
       </select>
       <button type="submit">Update item</button>
+      <a href="/items">
+        <button type="button" class="cancel">Cancel</button>
+      </a>
     </form>
   </body>
 </html>

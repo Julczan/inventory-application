@@ -241,7 +241,8 @@ button {
   justify-content: space-around;
 }
 
-.add-form {
+.add-form,
+.update-form {
   display: flex;
   flex-direction: column;
   margin: 10px;
