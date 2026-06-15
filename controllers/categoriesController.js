@@ -24,17 +24,20 @@ exports.getAllCategories = async (req, res) => {
   res.render("categories", { categories: categories });
 };
 
-exports.getAddCategory = (req, res) => {
-  res.render("addCategoryForm");
+exports.getAddCategory = async (req, res) => {
+  const categories = await getAllCategoriesDB();
+  res.render("addCategoryForm", { categories: categories });
 };
 
 exports.postCategory = [
   validateCategory,
   async (req, res) => {
     const errors = validationResult(req);
+    const categories = await getAllCategoriesDB();
     if (!errors.isEmpty()) {
       return res.status(400).render("addCategoryForm", {
         errors: errors.array(),
+        categories: categories,
       });
     }
     const { category } = matchedData(req);
@@ -45,10 +48,14 @@ exports.postCategory = [
 
 exports.categoryUpdateGet = async (req, res) => {
   const category = await getCategory(req.params.categoryId);
+  const categories = await getAllCategoriesDB();
   if (!category[0]) {
     throw new CustomNotFoundError("Category not found");
   }
-  res.render("updateCategory", { category: category[0] });
+  res.render("updateCategory", {
+    category: category[0],
+    categories: categories,
+  });
 };
 
 exports.categoryUpdatePost = [
@@ -56,9 +63,11 @@ exports.categoryUpdatePost = [
   async (req, res) => {
     const oldCategory = await getCategory(req.params.categoryId);
     const errors = validationResult(req);
+    const categories = await getAllCategoriesDB();
     if (!errors.isEmpty()) {
       return res.status(400).render("updateCategory", {
         category: oldCategory[0],
+        categories: categories,
         errors: errors.array(),
       });
     }

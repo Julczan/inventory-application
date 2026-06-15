@@ -11,10 +11,12 @@
     <title>Add Category</title>
   </head>
   <body>
-    <h2 class="title form-title">Add Category</h2>
+    <%- include("partials/searchBar") %>
+    <%- include("partials/sidebar") %>
+    <h2 class="title form-title title-padding">Add Category</h2>
     <%- include("partials/errors.ejs") %>
     <form action="/categories/add" method="post" class="add-form">
-      <label for="item">Category name:</label>
+      <label for="category">Category name:</label>
       <input type="text" name="category" id="category" required />
       <button type="submit">Add category</button>
       <a href="/categories">

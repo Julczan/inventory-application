@@ -11,7 +11,9 @@
     <title>Add Item</title>
   </head>
   <body>
-    <h2 class="title form-title">Add item</h2>
+    <%- include("partials/searchBar") %>
+    <%- include("partials/sidebar") %>
+    <h2 class="title form-title title-padding">Add item</h2>
     <%- include("partials/errors.ejs") %>
     <form action="/items/add" method="post" class="add-form">
       <label for="item">Name:</label>
@@ -26,7 +28,7 @@
         <% });   %>
         <% } %>
       </select>
-      <button type="submit">Add item</button>
+      <button type="submit" class="submit">Add item</button>
       <a href="/items">
         <button type="button" class="cancel">Cancel</button>
       </a>

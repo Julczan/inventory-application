@@ -174,6 +174,39 @@ button {
   visibility: visible;
   width: 150px;
   padding: 5px;
+  border-right: 2px solid var(--border);
+}
+
+@media (min-width: 500px) {
+  #sidebarC:checked ~ .sidebar {
+    width: 250px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .sidebar {
+    visibility: visible;
+    width: 250px;
+    border-radius: 0;
+  }
+  .menu {
+    display: none;
+  }
+  nav {
+    grid-column: 2 / span 3;
+  }
+  .list {
+    grid-column: 3;
+  }
+  body {
+    grid-template-columns: 250px 1fr 1000px 1fr;
+  }
+  .add-form,
+  .update-form,
+  .form-title,
+  .detail-title {
+    grid-column: 3;
+  }
 }
 
 .add-category-btn {
@@ -266,4 +299,11 @@ button {
 
 .price-title {
   margin-top: 20px;
+}
+.title-padding {
+  padding-top: 20px;
+}
+
+.no-cat {
+  text-align: center;
 }

@@ -11,7 +11,9 @@
     <title>Update Category</title>
   </head>
   <body>
-    <h2 class="title form-title">Update Category</h2>
+    <%- include("partials/searchBar") %>
+    <%- include("partials/sidebar") %>
+    <h2 class="title form-title title-padding">Update Category</h2>
     <%- include("partials/errors.ejs") %>
     <form
       action="/categories/<%= category.id %>/update"

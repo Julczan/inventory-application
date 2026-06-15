@@ -13,13 +13,15 @@
   <body>
     <%- include("partials/searchBar") %>
     <%- include("partials/sidebar") %>
-    <h1>Found items</h1>
-    <% if(foundItems.length !== 0){ %>
-    <% foundItems.forEach(item => { %>
-    <%- include("partials/item", {item: item }) %>
-    <% }); %>
-    <% }else { %>
-    No items found.
-    <% } %>
+    <div class="list">
+      <h2 class="title">Found items</h2>
+      <% if(foundItems.length !== 0){ %>
+      <% foundItems.forEach(item => { %>
+      <%- include("partials/item", {item: item }) %>
+      <% }); %>
+      <% }else { %>
+      No items found.
+      <% } %>
+    </div>
   </body>
 </html>
