@@ -11,22 +11,25 @@
     <title>Add Item</title>
   </head>
   <body>
-    <h1>Add item</h1>
+    <h2 class="title form-title">Add item</h2>
     <%- include("partials/errors.ejs") %>
-    <form action="/items/add" method="post">
-      <label for="item">Item name:</label>
-      <input type="text" name="item" id="item" required />
-      <label for="price">Item price:</label>
-      <input type="number" name="price" required />
+    <form action="/items/add" method="post" class="add-form">
+      <label for="item">Name:</label>
+      <input type="text" name="item" id="item" required placeholder="Item..." />
+      <label for="price">Price:</label>
+      <input type="number" name="price" id="price" required placeholder="10" />
       <label for="category">Item categories:</label>
       <% if(categories.length !== 0) { %>
-      <select name="category" multiple size="1" required>
+      <select name="category" multiple size="1" id="category" required>
         <% categories.forEach(category => { %>
         <option value="<%= category.id %>"><%= category.category %></option>
         <% });   %>
         <% } %>
       </select>
       <button type="submit">Add item</button>
+      <a href="/items">
+        <button type="button" class="cancel">Cancel</button>
+      </a>
     </form>
   </body>
 </html>
