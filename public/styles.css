@@ -199,7 +199,7 @@ button {
     grid-column: 3;
   }
   body {
-    grid-template-columns: 250px 1fr 1000px 1fr;
+    grid-template-columns: 250px 0.2fr 1fr 0.2fr;
   }
   .add-form,
   .update-form,
@@ -307,4 +307,11 @@ button {
 
 .no-cat {
   text-align: center;
+}
+
+.home {
+  display: flex;
+  height: 100vh;
+  justify-items: center;
+  align-items: center;
 }
