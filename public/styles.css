@@ -252,6 +252,11 @@ button {
   width: 100%;
 }
 
-.form-title {
+.form-title,
+.detail-title {
   justify-self: center;
+}
+
+.price-title {
+  margin-top: 20px;
 }

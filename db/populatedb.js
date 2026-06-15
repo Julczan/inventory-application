@@ -25,7 +25,8 @@ VALUES
     ('Dirt', 10),
     ('Wood', 50),
     ('Diamond', 500),
-    ('Water', 40);
+    ('Water', 40),
+    ('Quartz', 79);
 
 
 INSERT INTO categories (category)
@@ -40,7 +41,9 @@ VALUES
     (1, 1),
     (2, 2),
     (3, 3),
-    (4, 4);
+    (4, 4),
+    (5, 2),
+    (5, 3);
 `;
 
 async function main() {
